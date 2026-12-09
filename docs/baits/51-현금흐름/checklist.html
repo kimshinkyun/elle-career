@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>사장님 통장 5분 점검표</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --gold:#C9A96E; --dark:#1A1A2E; --line:#D9D2C3; --soft:#F8F6F2; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:210mm; height:297mm; }
+  body { font-family:'NanumBarunGothic','NanumGothic',sans-serif; color:#2C2C3E; font-size:9.6pt; line-height:1.45; }
+  .page { width:210mm; height:297mm; padding:11mm 13mm 9mm; position:relative; overflow:hidden; }
+  header { background:var(--dark); color:#fff; border-radius:3mm; padding:6mm 8mm; display:flex; justify-content:space-between; align-items:center; border-bottom:1.2mm solid var(--gold); }
+  header h1 { font-family:'NanumMyeongjo','NanumBarunGothic',serif; font-size:19pt; letter-spacing:-.01em; }
+  header h1 em { font-style:normal; color:var(--gold); }
+  header .brand { color:var(--gold); font-size:8.5pt; letter-spacing:.2em; text-align:right; }
+  header .brand small { display:block; color:rgba(255,255,255,.6); letter-spacing:0; margin-top:1mm; font-size:8pt; }
+  .intro { margin:4mm 0 3mm; color:#6B6B7B; font-size:9pt; }
+  h2 { font-size:11pt; color:var(--dark); margin:4.2mm 0 1.8mm; display:flex; align-items:center; gap:2.5mm; }
+  h2 b { background:var(--gold); color:var(--dark); width:6mm; height:6mm; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:9pt; }
+  table { width:100%; border-collapse:collapse; }
+  th,td { border:0.3mm solid var(--line); padding:1.6mm 2.4mm; text-align:left; }
+  th { background:var(--soft); font-weight:700; font-size:9pt; }
+  td.amt { width:36mm; }
+  td.sum { background:var(--soft); font-weight:700; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:4mm; }
+  .cal { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; }
+  .cal div { border:0.3mm solid var(--line); border-radius:2mm; padding:2.4mm 3mm; }
+  .cal h3 { font-size:9.5pt; margin-bottom:1.2mm; color:var(--dark); border-bottom:0.3mm solid var(--gold); padding-bottom:1mm; }
+  .cal label { display:block; font-size:8.8pt; line-height:1.75; }
+  .box { display:inline-block; width:3.2mm; height:3.2mm; border:0.35mm solid #555; margin-right:1.6mm; vertical-align:-0.4mm; border-radius:0.6mm; }
+  .blank { display:inline-block; border-bottom:0.3mm solid #999; width:30mm; margin:0 1.5mm; }
+  .calc { background:var(--soft); border-radius:2mm; padding:3mm 4mm; line-height:2; }
+  .final { border:0.5mm solid var(--gold); border-radius:2.5mm; padding:3.2mm 4.5mm; margin-top:1mm; }
+  .final p { font-weight:700; font-size:10.4pt; margin-bottom:1.5mm; }
+  .final .opts { display:flex; gap:7mm; margin-bottom:2mm; }
+  .final .hint { font-size:8.8pt; color:#4a4a5a; }
+  footer { position:absolute; left:13mm; right:13mm; bottom:8mm; border-top:0.3mm solid var(--line); padding-top:2mm; color:#7a7a88; font-size:7.8pt; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>사장님 <em>통장 5분 점검표</em></h1>
+    <div class="brand">ELLE CAREER<small>엘르커리어</small></div>
+  </header>
+  <p class="intro">장사는 되는데 통장이 비는 이유를 5분 안에 찾아보는 점검표입니다. 숫자는 대략이어도 괜찮아요. 연필로 적어 보세요.</p>
+
+  <h2><b>A</b> 이번 달 돈의 흐름</h2>
+  <div class="two">
+    <table>
+      <tr><th colspan="2">들어올 돈 (이번 달)</th></tr>
+      <tr><td>카드 매출 (입금 예정분)</td><td class="amt"></td></tr>
+      <tr><td>현금 매출</td><td class="amt"></td></tr>
+      <tr><td>외상 회수 예정</td><td class="amt"></td></tr>
+      <tr><td>기타</td><td class="amt"></td></tr>
+      <tr><td class="sum">합계 ①</td><td class="amt sum"></td></tr>
+    </table>
+    <table>
+      <tr><th colspan="2">나갈 돈 (이번 달)</th></tr>
+      <tr><td>월세·관리비</td><td class="amt"></td></tr>
+      <tr><td>인건비</td><td class="amt"></td></tr>
+      <tr><td>재료·매입 대금</td><td class="amt"></td></tr>
+      <tr><td>대출 이자·원금, 기타</td><td class="amt"></td></tr>
+      <tr><td class="sum">합계 ②</td><td class="amt sum"></td></tr>
+    </table>
+  </div>
+  <p style="margin-top:2mm;font-size:9.4pt"><b>남는 돈 = ① − ②</b> <span class="blank" style="width:42mm"></span> 원 &nbsp;※ 마이너스라면 “들어오는 날과 나가는 날”의 시차부터 확인해 보세요.</p>
+
+  <h2><b>B</b> 앞으로 3개월 안에 나가는 큰돈 달력</h2>
+  <div class="cal">
+    <div><h3>1개월 뒤</h3>
+      <label><span class="box"></span>세금 납부</label>
+      <label><span class="box"></span>4대보험료·보험료</label>
+      <label><span class="box"></span>계약 갱신·월세 변경</label>
+      <label><span class="box"></span>대출 이자·상환 변경</label>
+      <label><span class="box"></span>기타 <span class="blank" style="width:16mm"></span></label></div>
+    <div><h3>2개월 뒤</h3>
+      <label><span class="box"></span>세금 납부</label>
+      <label><span class="box"></span>4대보험료·보험료</label>
+      <label><span class="box"></span>계약 갱신·월세 변경</label>
+      <label><span class="box"></span>대출 이자·상환 변경</label>
+      <label><span class="box"></span>기타 <span class="blank" style="width:16mm"></span></label></div>
+    <div><h3>3개월 뒤</h3>
+      <label><span class="box"></span>세금 납부</label>
+      <label><span class="box"></span>4대보험료·보험료</label>
+      <label><span class="box"></span>계약 갱신·월세 변경</label>
+      <label><span class="box"></span>대출 이자·상환 변경</label>
+      <label><span class="box"></span>기타 <span class="blank" style="width:16mm"></span></label></div>
+  </div>
+  <p style="margin-top:1.8mm;font-size:8.8pt;color:#555">체크한 항목은 금액과 날짜를 적어 두고, 매달 조금씩 따로 모아 두세요. 정확한 납부 시기와 금액은 세무사·해당 기관에 확인하세요.</p>
+
+  <h2><b>C</b> 비상금, 몇 개월 버틸 수 있을까요?</h2>
+  <div class="calc">
+    월 고정비(월세·인건비·대출 상환 등) <span class="blank"></span> 원 ← ⓐ<br>
+    지금 바로 쓸 수 있는 현금 <span class="blank"></span> 원 ← ⓑ<br>
+    <b>버틸 수 있는 기간 = ⓑ ÷ ⓐ</b> <span class="blank" style="width:22mm"></span> 개월
+  </div>
+  <p style="margin-top:1.8mm;font-size:8.8pt;color:#555">일반적으로 3~6개월치를 권하는 경우가 많지만, 업종과 사정에 따라 다릅니다. 내 가게에 맞는 기준은 전문가와 상의하세요.</p>
+
+  <h2><b>D</b> 마지막 질문</h2>
+  <div class="final">
+    <p>사장님이 2주 쉬어도 고정비를 낼 돈이 있나요?</p>
+    <div class="opts">
+      <span><span class="box"></span>예</span>
+      <span><span class="box"></span>아니오</span>
+      <span><span class="box"></span>모르겠어요</span>
+    </div>
+    <div class="hint">‘아니오’나 ‘모르겠어요’라면, 내가 쉬는 동안의 고정비를 어떻게 감당할지 한 번 짚어 볼 때입니다.
+원하시면 <b>보험 보장 점검 상담(무료, 선택)</b>을 신청하실 수 있어요. 점검표를 받으신 경로(인스타 DM 또는 프로필 링크)로 ‘점검 신청’이라고 알려 주세요. 신청하지 않으면 상담 연락은 가지 않습니다.</div>
+  </div>
+
+  <footer>
+    본 자료는 일반적인 정보 제공을 목적으로 하며 세무·법률·보험 상품에 대한 개별 자문이나 권유가 아닙니다. 구체적인 판단은 세무사 등 전문가와 상의하세요. 상담은 신청하신 경우에만 진행됩니다. · 엘르커리어 · 2026.12
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>사장님 통장 5분 점검 카드뉴스</title>
+<style>
+  :root { --gold:#C9A96E; --gold-light:#E8D5B0; --dark:#1A1A2E; --darker:#0F0F1A; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#444; font-family:'NanumBarunGothic','NanumGothic',sans-serif; }
+  .card {
+    width:1080px; height:1350px; position:relative; overflow:hidden;
+    background:linear-gradient(135deg,var(--darker) 0%,#16213E 50%,var(--dark) 100%);
+    color:#fff; display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; padding:120px 90px;
+  }
+  .card::before {
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(ellipse 80% 55% at 50% 38%, rgba(201,169,110,0.16) 0%, transparent 70%);
+  }
+  .card > * { position:relative; }
+  .tag {
+    position:absolute; top:90px; left:90px;
+    background:var(--gold); color:var(--darker); font-weight:800;
+    font-size:30px; padding:12px 34px; border-radius:40px; letter-spacing:.05em;
+  }
+  .page { position:absolute; top:100px; right:90px; color:rgba(255,255,255,.4); font-size:26px; letter-spacing:.1em; }
+  h1 { font-family:'NanumMyeongjo','NanumBarunGothic',serif; font-weight:800; line-height:1.4; margin-bottom:44px; }
+  h1 em { font-style:normal; color:var(--gold); }
+  .sub { color:var(--gold); font-size:38px; font-weight:700; margin-bottom:34px; }
+  .desc { color:rgba(255,255,255,.82); line-height:1.85; font-size:36px; white-space:pre-line; }
+  .foot { position:absolute; bottom:80px; left:0; right:0; color:var(--gold); font-size:28px; letter-spacing:.2em; }
+  .rule { width:90px; height:4px; background:var(--gold); margin:0 auto 52px; border-radius:2px; }
+  /* card 6 */
+  .qs { width:100%; display:flex; flex-direction:column; gap:30px; margin-top:20px; text-align:left; }
+  .q { display:flex; align-items:center; gap:30px; background:rgba(255,255,255,.07); border:1.5px solid rgba(201,169,110,.45); border-radius:26px; padding:36px 40px; font-size:38px; line-height:1.5; }
+  .q b { flex:none; width:70px; height:70px; border-radius:50%; background:var(--gold); color:var(--darker); display:flex; align-items:center; justify-content:center; font-size:38px; }
+  /* card 7 */
+  .btn { background:var(--gold); color:var(--darker); font-weight:800; font-size:42px; padding:34px 70px; border-radius:70px; margin:16px 0 44px; box-shadow:0 14px 40px rgba(201,169,110,.35); }
+  .note { color:rgba(255,255,255,.62); font-size:27px; line-height:1.75; white-space:pre-line; margin-top:8px; }
+</style>
+</head>
+<body>
+
+<div class="card" id="c1">
+  <div class="tag">사장님</div><div class="page">1 / 7</div>
+  <h1 style="font-size:84px">매출은 늘었는데<br><em>왜 돈이 안 남죠</em></h1>
+  <div class="rule"></div>
+  <div class="sub">사장님 통장 5분 점검</div>
+  <div class="foot">엘르커리어</div>
+</div>
+
+<div class="card" id="c2">
+  <div class="tag">기본</div><div class="page">2 / 7</div>
+  <h1 style="font-size:78px">매출은 <em>번 돈</em><br>현금은 <em>남은 돈</em></h1>
+  <div class="rule"></div>
+  <div class="desc" style="font-size:40px">장사가 잘돼도
+통장이 비는 가게가 있어요</div>
+  <div class="foot">엘르커리어</div>
+</div>
+
+<div class="card" id="c3">
+  <div class="tag">이유 1</div><div class="page">3 / 7</div>
+  <h1 style="font-size:70px">들어오는 날과<br><em>나가는 날</em>이 달라요</h1>
+  <div class="rule"></div>
+  <div class="desc">카드 매출은 며칠 뒤에 입금되고
+외상은 더 늦게 들어와요
+월세·인건비·매입은 정해진 날 나가요</div>
+  <div class="foot">엘르커리어</div>
+</div>
+
+<div class="card" id="c4">
+  <div class="tag">이유 2</div><div class="page">4 / 7</div>
+  <h1 style="font-size:78px"><em>큰돈</em>은<br>한꺼번에 옵니다</h1>
+  <div class="rule"></div>
+  <div class="desc">세금·4대보험료·보험료 같은 목돈
+매달 조금씩 따로 모아 두면
+그날이 덜 무서워요</div>
+  <div class="foot">엘르커리어</div>
+</div>
+
+<div class="card" id="c5">
+  <div class="tag">이유 3</div><div class="page">5 / 7</div>
+  <h1 style="font-size:70px">통장이 섞이면<br><em>남은 돈이 안 보여요</em></h1>
+  <div class="rule"></div>
+  <div class="desc">사업 통장과 생활 통장이 하나면
+얼마 남았는지 알 수 없어요
+통장만 나눠도 보이기 시작해요</div>
+  <div class="foot">엘르커리어</div>
+</div>
+
+<div class="card" id="c6">
+  <div class="tag">점검</div><div class="page">6 / 7</div>
+  <h1 style="font-size:78px">5분 점검<br><em>딱 3문항</em></h1>
+  <div class="qs">
+    <div class="q"><b>1</b><span>이번 달 말 통장에 남을 돈은?</span></div>
+    <div class="q"><b>2</b><span>3개월 안에 나갈 큰돈이 있나요?</span></div>
+    <div class="q"><b>3</b><span>2주 쉬어도 고정비를 낼 돈이 있나요?</span></div>
+  </div>
+  <div class="foot">엘르커리어</div>
+</div>
+
+<div class="card" id="c7">
+  <div class="tag">무료</div><div class="page">7 / 7</div>
+  <h1 style="font-size:70px">통장 <em>5분 점검표</em><br>받아가세요</h1>
+  <div class="btn">댓글에 ‘통장’ 남겨 주세요</div>
+  <div class="desc" style="font-size:32px">프로필 링크에서도 받을 수 있어요</div>
+  <div class="note">※ 일반 정보이며 개별 판단은 세무사·전문가와 상의하세요
+※ 신청 때 선택하시면 보험 보장 점검 상담 연락이 갈 수 있어요 (필수 아님)</div>
+  <div class="foot">엘르커리어</div>
+</div>
+
+</body>
+</html>
